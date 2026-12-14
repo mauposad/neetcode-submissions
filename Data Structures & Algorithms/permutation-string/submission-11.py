@@ -1,0 +1,22 @@
+class Solution:
+    def checkInclusion(self, s1: str, s2: str) -> bool:
+        s1h, s2h = {}, {}
+        k = len(s1)
+        l, r = 0,0
+
+        for val in s1:
+            s1h[val] = s1h.get(val, 0) + 1
+
+        while r < len(s2):
+            if r - l < k:
+                r+=1
+                s2h[r] = s2h.get(r, 0) + 1
+            if r - l > k:
+                s2h[l] -=1
+                l+=1
+            s2h[l] = s2h.get(l, 0) + 1
+            if s2h == s1h:
+                return True
+            r+=1
+            s2h[r] = s2h.get(r, 0) + 1
+        return False
